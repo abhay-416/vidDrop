@@ -1,0 +1,64 @@
+{
+  "name": "viddrop",
+  "version": "1.0.0",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "concurrently \"npm run watch\" \"npm run electron:serve\"",
+    "watch": "ng build --watch --configuration development",
+    "build": "ng build --configuration production",
+    "electron:build-main": "tsc -p tsconfig.node.json",
+    "electron:serve": "tsc -p tsconfig.node.json && electron .",
+    "electron:dist": "npm run build && npm run electron:build-main && electron-builder",
+    "electron:build": "npm run build && tsc -p tsconfig.node.json && electron-builder"
+  },
+  "dependencies": {
+    "@angular/animations": "^19.0.0",
+    "@angular/cdk": "^19.0.0",
+    "@angular/common": "^19.0.0",
+    "@angular/compiler": "^19.0.0",
+    "@angular/core": "^19.0.0",
+    "@angular/forms": "^19.0.0",
+    "@angular/material": "^19.0.0",
+    "@angular/platform-browser": "^19.0.0",
+    "@angular/platform-browser-dynamic": "^19.0.0",
+    "@angular/router": "^19.0.0",
+    "@distube/ytdl-core": "^4.16.12",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "play-dl": "^1.9.7",
+    "rxjs": "^7.8.1",
+    "tslib": "^2.6.2",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.0.0",
+    "@angular/cli": "^19.0.0",
+    "@angular/compiler-cli": "^19.0.0",
+    "@types/node": "^20.11.0",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "~5.5.4"
+  },
+  "build": {
+    "appId": "com.viddrop.app",
+    "productName": "VidDrop",
+    "directories": {
+      "output": "dist-electron-app"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      "yt-dlp.exe",
+      "ffmpeg.exe"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Dependency directories
+/node_modules/
+
+# Angular build outputs
+/dist/
+/.angular/
+
+# Electron packager outputs
+/dist-electron-app/
+/out/
+
+# Executables & Large binaries (yt-dlp and ffmpeg)
+/*.exe
+/yt-dlp.exe
+/ffmpeg.exe
+
+# Media and test videos
+/*.mp4
+/*.m4a
+/*.webm
+/*.mkv
+
+# IDEs and editors
+/.idea/
+/.vscode/
+/*.suo
+/*.ntvs*
+/*.njsproj
+/*.sln
+/*.sw?
+
+# Operating System files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
